@@ -7,6 +7,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  BadgeCheck,
   Check,
   ChevronRight,
   Clock3,
@@ -16,21 +17,21 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  PenTool,
   Phone,
   Scissors,
   Send,
   ShieldCheck,
   Shirt,
+  Truck,
   X,
 } from "lucide-react";
 
 const heroImage = "/media/hero-tajima.webp";
-const processImage = "/media/proceso-detalle.webp";
 const officialLogo = "/media/logo-firma-bordados.jpeg";
 const authorizedProcessImage = "/media/proceso-autorizado.jpeg";
 const uniformsImage = "/media/prendas-color-web.webp";
 const storefrontImage = "/media/fachada-firma-bordados.webp";
-const digitalizationImage = "/media/digitalizacion-proceso.png";
 const guidedWhatsAppUrl = "https://wa.me/528787880735?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20a%20Firma%20Bordados.%0A%0ATipo%20de%20prenda%3A%0AT%C3%A9cnica%20que%20me%20interesa%20%28bordado%20o%20serigraf%C3%ADa%29%3A%0ACantidad%20aproximada%3A%0AUso%20o%20requerimiento%3A";
 const officialEmail = "firmabordados@yahoo.com";
 const guidedEmailUrl = `mailto:${officialEmail}?subject=Solicitud%20de%20informaci%C3%B3n%20%E2%80%94%20Firma%20Bordados&body=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n.%0A%0ATipo%20de%20prenda%3A%0AT%C3%A9cnica%20que%20me%20interesa%20%28bordado%20o%20serigraf%C3%ADa%29%3A%0ACantidad%20aproximada%3A%0AUso%20o%20requerimiento%3A`;
@@ -258,7 +259,51 @@ export default function Home() {
               <div data-reveal className="relative order-2 grid grid-cols-[1.05fr_0.95fr] gap-3 sm:gap-5 lg:order-1"><div className="overflow-hidden rounded-2xl bg-[#0d4c9e] shadow-[0_16px_34px_rgba(13,76,158,0.14)]"><img src={authorizedProcessImage} alt="Prenda con bordado en proceso" loading="lazy" decoding="async" className="h-full min-h-[280px] w-full object-cover object-[50%_18%]" /></div><div className="flex flex-col gap-3 sm:gap-5"><div className="min-h-[140px] rounded-2xl bg-[#f3bd25] p-5 text-[#123d80]"><p className="font-display text-3xl font-bold">20+</p><p className="mt-1 text-xs font-bold uppercase tracking-[0.12em]">años de experiencia</p><StitchRule className="mt-4 text-[#123d80]" /></div><div className="relative h-[205px] overflow-hidden rounded-2xl bg-[#dcebff]"><img src={uniformsImage} alt="Playeras y camisas en distintos colores" loading="lazy" decoding="async" className="h-full w-full object-cover" /><span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-[#123d80] shadow-sm">Variedad para consultar</span></div></div></div>
               <div data-reveal data-reveal-delay="1" className="order-1 lg:order-2"><SectionLabel number="02" label="Nuestro trabajo" /><h2 className="mt-5 font-display text-4xl font-bold leading-tight tracking-[-0.04em] text-[#123d80] sm:text-5xl">Prendas que hacen visible una buena organización.</h2><p className="mt-6 text-lg leading-8 text-[#5d6c82]">La selección adecuada de prenda, nombre y bordado puede ayudar a que cada equipo se vea cuidado, consistente y listo para representar a su organización.</p><p className="mt-4 max-w-xl text-sm leading-6 text-[#65728a]">Consulte playeras, camisas, uniformes industriales y línea médica para explorar una opción de prenda alineada a su necesidad.</p><div className="mt-6 flex items-center gap-3"><StitchRule /><span className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[#6d7c92]">Ficha de proceso · 02</span></div><a href="#contacto" className="motion-cta mt-8 inline-flex items-center gap-2 border-b-2 border-[#df2b2c] pb-2 text-xs font-bold uppercase tracking-[0.13em] text-[#123d80] transition-colors hover:text-[#df2b2c]">Hablemos de su requerimiento <ArrowUpRight size={16} /></a></div>
             </div>
-            <div data-reveal data-reveal-delay="2" className="mt-14 border-t border-[#cbd8eb] pt-9"><div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#df2b2c]">Galería de proceso</p><h3 className="mt-2 font-display text-3xl font-bold tracking-[-0.035em] text-[#123d80]">Detalles que acompañan a cada prenda.</h3></div><p className="max-w-sm text-sm leading-6 text-[#65728a]">Una muestra visual de bordado, detalle de proceso y digitalización para conversar sobre su requerimiento.</p></div><div className="mt-7 grid gap-4 md:grid-cols-3"><figure className="group overflow-hidden rounded-2xl bg-white shadow-[0_12px_24px_rgba(18,61,128,0.1)]"><img src={authorizedProcessImage} alt="Detalle de un bordado en una prenda" loading="lazy" decoding="async" className="h-[300px] w-full object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-[1.03]" /><figcaption className="border-t-4 border-[#0d4c9e] px-5 py-4 text-[0.66rem] font-bold uppercase tracking-[0.13em] text-[#31517e]">Bordado en prenda</figcaption></figure><figure className="group overflow-hidden rounded-2xl bg-white shadow-[0_12px_24px_rgba(18,61,128,0.1)]"><img src={processImage} alt="Detalle de bordado y maquinaria" loading="lazy" decoding="async" className="h-[300px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /><figcaption className="border-t-4 border-[#f3bd25] px-5 py-4 text-[0.66rem] font-bold uppercase tracking-[0.13em] text-[#31517e]">Detalle de bordado</figcaption></figure><figure className="group overflow-hidden rounded-2xl bg-white shadow-[0_12px_24px_rgba(18,61,128,0.1)]"><img src={digitalizationImage} alt="Proceso de digitalización para bordado" loading="lazy" decoding="async" className="h-[300px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /><figcaption className="border-t-4 border-[#0d4c9e] px-5 py-4 text-[0.66rem] font-bold uppercase tracking-[0.13em] text-[#31517e]">Digitalización en proceso</figcaption></figure></div></div>
+            <div data-reveal data-reveal-delay="2" className="mt-14 border-t border-[#cbd8eb] pt-9">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#df2b2c]">Del diseño a la prenda</p>
+                  <h3 className="mt-2 font-display text-3xl font-bold tracking-[-0.035em] text-[#123d80]">Así trabaja su pedido.</h3>
+                </div>
+                <p className="max-w-sm text-sm leading-6 text-[#65728a]">Cuatro pasos, del diseño a la prenda.</p>
+              </div>
+              <div className="relative mt-8">
+                <div aria-hidden="true" className="absolute left-[12%] right-[12%] top-[27px] hidden border-t-2 border-dashed border-[#0d4c9e]/40 md:block" />
+                <div className="relative flex flex-col gap-6 md:grid md:grid-cols-4 md:gap-4">
+                  <div className="flex items-center gap-4 md:flex-col md:items-center md:gap-0 md:text-center">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#0d4c9e] bg-[#dcebff] text-[#0d4c9e]"><PenTool size={26} /></span>
+                    <span className="md:mt-3">
+                      <span className="block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#0d4c9e]">Paso 1</span>
+                      <span className="mt-0.5 block font-display text-lg font-bold text-[#123d80]">Digitalización</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4 md:flex-col md:items-center md:gap-0 md:text-center">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#f3bd25] bg-[#fff7da] text-[#765400]"><Shirt size={26} /></span>
+                    <span className="md:mt-3">
+                      <span className="block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#0d4c9e]">Paso 2</span>
+                      <span className="mt-0.5 block font-display text-lg font-bold text-[#123d80]">Bordado</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4 md:flex-col md:items-center md:gap-0 md:text-center">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#df2b2c] bg-[#ffe3e3] text-[#df2b2c]"><BadgeCheck size={26} /></span>
+                    <span className="md:mt-3">
+                      <span className="block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#0d4c9e]">Paso 3</span>
+                      <span className="mt-0.5 block font-display text-lg font-bold text-[#123d80]">Revisión</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4 md:flex-col md:items-center md:gap-0 md:text-center">
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#123d80] bg-[#123d80] text-white"><Truck size={26} /></span>
+                    <span className="md:mt-3">
+                      <span className="block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#0d4c9e]">Paso 4</span>
+                      <span className="mt-0.5 block font-display text-lg font-bold text-[#123d80]">Entrega</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-8 text-center">
+                <a href="#contacto" className="inline-flex items-center gap-2 border-b-2 border-[#df2b2c] pb-2 text-xs font-bold uppercase tracking-[0.13em] text-[#123d80] transition-colors hover:text-[#df2b2c]">Hablemos de su requerimiento <ArrowUpRight size={16} /></a>
+              </div>
+            </div>
           </div>
         </section>
 
