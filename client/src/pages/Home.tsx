@@ -213,7 +213,6 @@ export default function Home() {
             <div data-reveal data-reveal-delay="1" className="relative min-h-[410px] overflow-hidden rounded-[1.5rem] bg-[#0d4c9e] shadow-[0_24px_48px_rgba(18,61,128,0.18)] lg:min-h-[570px]">
               <img src={heroImage} alt="Máquinas de bordado Tajima con camisas en producción" fetchPriority="high" decoding="sync" className="h-full w-full object-cover object-[67%_center] brightness-110 saturate-[1.08]" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.03),rgba(13,76,158,0.14))]" />
-              <img src="/media/logo-firma-bordados-transparente.png" alt="Logo de Firma Bordados" className="absolute bottom-5 right-5 w-28 object-contain sm:w-36 lg:w-44" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                 <div className="max-w-[16rem] rounded-xl bg-[#0d4c9e]/94 p-5 text-white shadow-lg"><p className="text-[0.64rem] font-bold uppercase tracking-[0.15em] text-[#ffe584]">Detalle que se nota</p><p className="mt-2 font-display text-xl font-bold leading-tight">Cada prenda representa a su equipo.</p></div>
                 <div className="hidden h-20 w-20 rounded-full border-[10px] border-[#f3bd25] bg-[#df2b2c] lg:block" />
