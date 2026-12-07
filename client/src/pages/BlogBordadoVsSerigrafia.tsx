@@ -234,8 +234,9 @@ export default function BlogBordadoVsSerigrafia() {
 
           <section id="comparativo" className="scroll-mt-28">
             <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Comparativo rápido</h2>
-            <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[600px] border-collapse text-[15px] leading-6 text-black">
+            {/* Tabla de 3 columnas en escritorio */}
+            <div className="mt-6 hidden md:block">
+              <table className="w-full border-collapse text-[15px] leading-6 text-black">
                 <thead>
                   <tr className="bg-[#f2f2f2] text-left">
                     <th scope="col" className="w-[20%] px-3 py-3 font-bold"><span className="sr-only">Aspecto</span></th>
@@ -253,6 +254,18 @@ export default function BlogBordadoVsSerigrafia() {
                   ))}
                 </tbody>
               </table>
+            </div>
+            {/* Misma tabla apilada en móvil: sin desplazamiento horizontal */}
+            <div className="mt-6 space-y-4 md:hidden">
+              {comparisonRows.map(([label, bordado, serigrafia]) => (
+                <div key={label} className="overflow-hidden rounded-lg border border-[#e5e5e5]">
+                  <p className="bg-[#f2f2f2] px-3 py-2 text-[15px] font-bold leading-6 text-black">{label}</p>
+                  <div className="px-3 py-3 text-[15px] leading-6 text-black">
+                    <p><span className="font-bold">Bordado:</span> {bordado}</p>
+                    <p className="mt-2 border-t border-[#e5e5e5] pt-2"><span className="font-bold">Serigrafía:</span> {serigrafia}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </section>
 
