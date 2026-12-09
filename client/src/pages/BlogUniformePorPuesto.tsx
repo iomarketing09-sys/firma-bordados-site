@@ -2,7 +2,7 @@
  * Artículo: "Qué uniforme lleva cada puesto de una maquiladora".
  * Diseño: estilo editorial tipo Pixartprinting (mismo formato del artículo
  * "Bordado vs serigrafía"): fondo blanco, texto negro, jerarquía por tamaño
- * y peso, "Guías · 7 min" con reloj, H1 extragrande, hero, índice
+ * y peso, "Guías · 8 min" con reloj, H1 extragrande, hero, índice
  * "Contenido" con enlaces subrayados, tablas comparativas y FAQ con
  * pregunta en negrita. El cierre va por WhatsApp (el formulario no admite
  * archivos) con texto prellenado, para que cada cotización que nazca del
@@ -12,13 +12,19 @@
  * anterior. La S535 / L535 queda listada como camisa industrial ligera,
  * sin asignarle caso de uso (la prescripción de Claude era criterio
  * editorial, no dato de catálogo).
+ * Edición CMO (9 dic 2026): se borran § La tesis (pasa a cita destacada)
+ * y la tabla "Por puesto, de un vistazo"; 5 iconos SVG por puesto, cita
+ * destacada y diagrama de pesos de tela. Etiqueta de lectura "8 min".
+ * Fotos de catálogo (5) pendientes: subir a client/public/media/
+ * uniforme-por-puesto/ por git desde Xubuntu; los fragmentos TSX están
+ * en el reporte de fotos (fotos-catalogo-uniforme-por-puesto-2026-12-09.md).
  * Fuentes: catálogos de Dickies, M&O Knits, BigBang y Soul & Blues
  * (investigación 9 dic 2026). Sin precios, sin recomendaciones atribuidas
  * a Firma: lo que se cita es lo que publican los catálogos de cada marca.
  */
 import { useEffect, useState } from "react";
 import { ArrowLeft, Clock3, MessageCircle } from "lucide-react";
-import { HERO_IMAGE, IMG_TELAS, IMG_OVEROL } from "./blogUniformePorPuesto.assets";
+import { HERO_IMAGE, IMG_TELAS, IMG_OVEROL, ICON_RECEPCION, ICON_PLANTA, ICON_MANTENIMIENTO, ICON_ALMACEN, ICON_SUPERVISION } from "./blogUniformePorPuesto.assets";
 
 const officialLogo = "/media/logo-firma-bordados.jpeg";
 const articleUrl = "https://firmabordados.com/blog/uniforme-por-puesto/";
@@ -35,14 +41,12 @@ function trackMetaLead() {
 }
 
 const toc = [
-  ["La camisa de recepción no aguanta un turno en planta", "#la-tesis"],
   ["Recepción y ventas: la imagen es el trabajo", "#recepcion"],
   ["Planta y producción: la tela trabaja tanto como la persona", "#planta"],
   ["Mantenimiento: moverse y llevar las herramientas puestas", "#mantenimiento"],
   ["Almacén y logística: capas, frío y visibilidad", "#almacen"],
   ["Supervisión: distinguirse sin romper la identidad", "#supervision"],
   ["La tela manda", "#telas"],
-  ["Por puesto, de un vistazo", "#vistazo"],
   ["Modelos de catálogo por puesto", "#modelos"],
   ["Lo que los catálogos no prometen", "#lo-que-no-prometen"],
   ["Preguntas frecuentes", "#preguntas"],
@@ -58,18 +62,10 @@ const telasRows: [string, string, string][] = [
   ["Ejemplo de modelo", "Dickies 874 / 874X, pantalón industrial LP70, BigBang Ultrón", "Dickies Oxford SS46 / SS36, BigBang Super Pop, Soul & Blues Oxford Italiano"],
 ];
 
-const vistazoRows: [string, string, string][] = [
-  ["Recepción y ventas", "Presentación, tela fresca, planchado fácil", "Camisa o blusa en popelina, Oxford o gabardina ligera; polo"],
-  ["Planta y producción", "Resistencia, roce, grasa, lavadas constantes", "Pantalón y camisa de gabardina; FLEX o ripstop; refuerzos"],
-  ["Mantenimiento", "Movilidad y herramientas a la mano", "Overol de gabardina de 7.75 oz; pantalón táctico"],
-  ["Almacén y logística", "Capas, frío y calor, visibilidad en patio", "Base de gabardina o polo técnico, más chamarra, chaleco o polar"],
-  ["Supervisión", "Distinguirse sin romper la identidad del equipo", "La misma línea en otro color o prenda; chaleco; polo"],
-];
-
 const faqs: [string, string][] = [
   [
     "¿Qué tela aguanta más lavadas?",
-    "Los catálogos describen la gabardina gruesa, el FLEX y el ripstop como hechos para uso continuo y lavado frecuente, con bolsillos reforzados y doble rodilla. Ninguna marca publica un número de lavadas por modelo, así que ese dato no existe en catálogo: desconfía de quien te dé una cifra sin fuente.",
+    "La combinación que los catálogos describen para planta: gabardina gruesa, FLEX o ripstop, bolsillos reforzados y doble rodilla, para uso continuo y lavado frecuente. Ninguna marca publica un número de lavadas por modelo, así que ese dato no existe en catálogo: desconfía de quien te dé una cifra sin fuente.",
   ],
   [
     "¿Hay tallas para dama en planta?",
@@ -81,7 +77,7 @@ const faqs: [string, string][] = [
   ],
   [
     "¿Cómo sé si un modelo se podrá reponer meses después?",
-    "Ningún catálogo lo garantiza. El pantalón Dickies 874 aparece con el mismo número de estilo en los catálogos de 2017, 2021, 2023 y 2024, pero el propio catálogo advierte que la disponibilidad está sujeta a cambios sin previo aviso. Antes de pedir, confirma el código vigente y la disponibilidad con tu proveedor.",
+    "Ningún catálogo lo garantiza. El pantalón Dickies 874 conserva su número de estilo en los catálogos de 2017, 2021, 2023 y 2024, pero el propio catálogo advierte que la disponibilidad está sujeta a cambios sin previo aviso. Antes de pedir, confirma el código vigente y la disponibilidad con tu proveedor.",
   ],
 ];
 
@@ -147,7 +143,7 @@ export default function BlogUniformePorPuesto() {
       <main id="articulo-uniforme-por-puesto" tabIndex={-1} className="mx-auto max-w-[1120px] px-5 py-10 lg:px-10 lg:py-14">
         <div className="mx-auto max-w-3xl">
           <p className="flex items-center gap-2 text-base font-bold uppercase tracking-wide text-black">
-            Guías <Clock3 size={18} aria-label="Tiempo de lectura" /> <span className="font-normal normal-case tracking-normal">7 min</span>
+            Guías <Clock3 size={18} aria-label="Tiempo de lectura" /> <span className="font-normal normal-case tracking-normal">8 min</span>
           </p>
           <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-black sm:text-5xl">
             Qué uniforme lleva cada puesto de una maquiladora
@@ -188,16 +184,15 @@ export default function BlogUniformePorPuesto() {
             en recepción se ve impecable en planta no dura un turno. Esta guía, pensada para empresas de Piedras Negras y Nava, recorre puesto por puesto qué prenda y qué tela conviene, con los modelos que publican en sus catálogos las marcas que trabajan los talleres de la región: Dickies, M&amp;O Knits, BigBang y Soul &amp; Blues.
           </p>
 
-          <section id="la-tesis" className="scroll-mt-28">
-            <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">La camisa de recepción no aguanta un turno en planta</h2>
-            <p className="mt-4 text-[17px] leading-7 text-black">
-              La regla es simple: el puesto define la prenda, no al revés. Recepción trabaja sentada, de frente al cliente, con aire
-              acondicionado; planta trabaja de pie, con roce, grasa y lavadas constantes. En camisa, la diferencia está en el tejido y en los detalles de trabajo más que en las onzas: 4.25 oz de popelina o 4.5 oz de Oxford en recepción, contra 5.25 a 6 oz de gabardina en planta. En pantalón sí se nota en el peso: de 7.25 a 8.2 oz, con FLEX o ripstop y refuerzos. Vestir a todos con lo mismo es pedirle a una tela de presentación que haga trabajo de gabardina gruesa, o vestir a recepción con una prenda de trabajo pesada para un puesto de imagen.
-            </p>
-          </section>
+          <blockquote className="mt-10 border-l-4 border-[#df2b2c] pl-5 text-[26px] font-bold leading-snug text-black">
+            El puesto define la prenda, no al revés.
+          </blockquote>
 
           <section id="recepcion" className="scroll-mt-28">
-            <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Recepción y ventas: la imagen es el trabajo</h2>
+            <h2 className="mt-12 flex items-center gap-3 text-[28px] font-bold leading-tight text-black">
+              <img src={ICON_RECEPCION} alt="Icono de camisa Oxford" className="h-12 w-12 shrink-0 object-contain" />
+              Recepción y ventas: la imagen es el trabajo
+            </h2>
             <p className="mt-4 text-[17px] leading-7 text-black">
               En recepción el uniforme es la primera impresión de la empresa: tela fresca, planchado fácil, corte limpio. Las telas son
               ligeras — popelina de 3.6 a 4.25 oz, Oxford de 4.5 a 5.3 oz y gabardina ligera de 5.6 oz — y el corte lleva pinzas o ajuste
@@ -210,14 +205,20 @@ export default function BlogUniformePorPuesto() {
           </section>
 
           <section id="planta" className="scroll-mt-28">
-            <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Planta y producción: la tela trabaja tanto como la persona</h2>
+            <h2 className="mt-12 flex items-center gap-3 text-[28px] font-bold leading-tight text-black">
+              <img src={ICON_PLANTA} alt="Icono de pantalón de trabajo con doble rodilla" className="h-12 w-12 shrink-0 object-contain" />
+              Planta y producción: la tela trabaja tanto como la persona
+            </h2>
             <p className="mt-4 text-[17px] leading-7 text-black">
               En planta la prenda se lava mucho, roza con superficies, se mancha de grasa y se usa todos los días. Por eso la tela suele ser gabardina gruesa, en general de 65% poliéster / 35% algodón (algunos modelos son 100% algodón), de 7.25 a 8.2 oz en pantalón y de 5.25 a 6 oz en camisa, con planchado permanente; con FLEX o stretch mecánico para moverse y ripstop contra desgarros; con bolsillos reforzados, doble rodilla y corte relajado de pierna recta. Nada de corte ajustado en planta.
             </p>
           </section>
 
           <section id="mantenimiento" className="scroll-mt-28">
-            <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Mantenimiento: moverse y llevar las herramientas puestas</h2>
+            <h2 className="mt-12 flex items-center gap-3 text-[28px] font-bold leading-tight text-black">
+              <img src={ICON_MANTENIMIENTO} alt="Icono de llave inglesa" className="h-12 w-12 shrink-0 object-contain" />
+              Mantenimiento: moverse y llevar las herramientas puestas
+            </h2>
             <p className="mt-4 text-[17px] leading-7 text-black">
               El técnico de mantenimiento se agacha, se estira, sube y baja, y carga herramientas todo el turno. Su prenda es el
               overol: bolsillos para herramientas, presilla para martillo, espalda con pliegues para moverse y elástico en cintura. La
@@ -234,7 +235,10 @@ export default function BlogUniformePorPuesto() {
           </section>
 
           <section id="almacen" className="scroll-mt-28">
-            <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Almacén y logística: capas, frío y visibilidad</h2>
+            <h2 className="mt-12 flex items-center gap-3 text-[28px] font-bold leading-tight text-black">
+              <img src={ICON_ALMACEN} alt="Icono de chaleco con cintas reflectivas" className="h-12 w-12 shrink-0 object-contain" />
+              Almacén y logística: capas, frío y visibilidad
+            </h2>
             <p className="mt-4 text-[17px] leading-7 text-black">
               Almacén es el puesto de los extremos: madrugadas frías, salidas al patio, sol al mediodía y movimiento constante. Aquí el
               uniforme se arma en capas: una base que no se arrugue y una capa que se quite y se ponga sin limitar los brazos. Y en
@@ -243,7 +247,10 @@ export default function BlogUniformePorPuesto() {
           </section>
 
           <section id="supervision" className="scroll-mt-28">
-            <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Supervisión: distinguirse sin romper la identidad</h2>
+            <h2 className="mt-12 flex items-center gap-3 text-[28px] font-bold leading-tight text-black">
+              <img src={ICON_SUPERVISION} alt="Icono de camisa con estrella en el pecho" className="h-12 w-12 shrink-0 object-contain" />
+              Supervisión: distinguirse sin romper la identidad
+            </h2>
             <p className="mt-4 text-[17px] leading-7 text-black">
               El supervisor tiene que distinguirse del resto del equipo sin dejar de ser parte de él. La propia guía de BigBang lo
               formula así: un detalle de color o de prenda lo distingue sin romper la identidad visual. Y cuando recorre patios o
@@ -254,9 +261,30 @@ export default function BlogUniformePorPuesto() {
           <section id="telas" className="scroll-mt-28">
             <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">La tela manda</h2>
             <p className="mt-4 text-[17px] leading-7 text-black">
-              Si solo te quedas con una idea de esta guía, que sea esta: la tela se elige por el puesto, no por el color. La misma
-              camisa en dos telas distintas es, en la práctica, dos uniformes distintos. Y al revés también aplica: la tela correcta es la que el puesto pide, no la más gruesa ni la más ligera.
+              La misma camisa en dos telas distintas es, en la práctica, dos uniformes distintos. En camisa, la diferencia está en el
+              tejido y en los detalles de trabajo más que en las onzas: 4.25 oz de popelina o 4.5 oz de Oxford en recepción, contra
+              5.25 a 6 oz de gabardina en planta. En pantalón sí se nota en el peso: de 7.25 a 8.2 oz, con FLEX o ripstop y refuerzos.
             </p>
+            <figure className="mt-8" aria-label="Diagrama de pesos de tela">
+              <svg viewBox="0 0 640 240" className="w-full" role="img" aria-label="Pesos de tela de ligera a gruesa: popelina 3.6 a 4.25 onzas, Oxford 4.5 a 5.3 onzas, gabardina ligera 5.6 onzas, camisa de planta 5.25 a 6 onzas, pantalón de planta 7.25 a 8.2 onzas">
+                <text x="0" y="14" fontSize="14" fontWeight="bold" fill="#000">Popelina</text>
+                <rect x="0" y="20" width="331" height="14" rx="3" fill="#123d80" />
+                <text x="323" y="31" fontSize="13" fill="#fff" textAnchor="end">3.6–4.25 oz</text>
+                <text x="0" y="62" fontSize="14" fontWeight="bold" fill="#000">Oxford</text>
+                <rect x="0" y="68" width="413" height="14" rx="3" fill="#123d80" />
+                <text x="405" y="79" fontSize="13" fill="#fff" textAnchor="end">4.5–5.3 oz</text>
+                <text x="0" y="110" fontSize="14" fontWeight="bold" fill="#000">Gabardina ligera</text>
+                <rect x="0" y="116" width="437" height="14" rx="3" fill="#123d80" />
+                <text x="429" y="127" fontSize="13" fill="#fff" textAnchor="end">5.6 oz</text>
+                <text x="0" y="158" fontSize="14" fontWeight="bold" fill="#000">Camisa de planta</text>
+                <rect x="0" y="164" width="468" height="14" rx="3" fill="#df2b2c" />
+                <text x="460" y="175" fontSize="13" fill="#fff" textAnchor="end">5.25–6 oz</text>
+                <text x="0" y="206" fontSize="14" fontWeight="bold" fill="#000">Pantalón de planta</text>
+                <rect x="0" y="212" width="640" height="14" rx="3" fill="#df2b2c" />
+                <text x="632" y="223" fontSize="13" fill="#fff" textAnchor="end">7.25–8.2 oz</text>
+              </svg>
+              <figcaption className="mt-2 text-xs text-[#666]">Pesos de tela, de ligera a gruesa. La barra marca el extremo superior de cada rango.</figcaption>
+            </figure>
             <figure className="mt-8">
               <img
                 src={IMG_TELAS}
@@ -298,41 +326,6 @@ export default function BlogUniformePorPuesto() {
             </div>
           </section>
 
-          <section id="vistazo" className="scroll-mt-28">
-            <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Por puesto, de un vistazo</h2>
-            <div className="mt-6 hidden md:block">
-              <table className="w-full border-collapse text-[15px] leading-6 text-black">
-                <thead>
-                  <tr className="bg-[#f2f2f2] text-left">
-                    <th scope="col" className="w-[18%] px-3 py-3 font-bold">Puesto</th>
-                    <th scope="col" className="w-[32%] px-3 py-3 font-bold">Qué pide</th>
-                    <th scope="col" className="w-[50%] px-3 py-3 font-bold">Prenda y tela</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {vistazoRows.map(([puesto, pide, prenda], i) => (
-                    <tr key={puesto} className={i % 2 === 1 ? "bg-[#fafafa]" : "bg-white"}>
-                      <th scope="row" className="border-t border-[#e5e5e5] px-3 py-3 text-left font-bold align-top">{puesto}</th>
-                      <td className="border-t border-[#e5e5e5] px-3 py-3 align-top">{pide}</td>
-                      <td className="border-t border-[#e5e5e5] px-3 py-3 align-top">{prenda}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="mt-6 space-y-4 md:hidden">
-              {vistazoRows.map(([puesto, pide, prenda]) => (
-                <div key={puesto} className="overflow-hidden rounded-lg border border-[#e5e5e5]">
-                  <p className="bg-[#f2f2f2] px-3 py-2 text-[15px] font-bold leading-6 text-black">{puesto}</p>
-                  <div className="px-3 py-3 text-[15px] leading-6 text-black">
-                    <p><span className="font-bold">Qué pide:</span> {pide}</p>
-                    <p className="mt-2 border-t border-[#e5e5e5] pt-2"><span className="font-bold">Prenda y tela:</span> {prenda}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
           <section id="modelos" className="scroll-mt-28">
             <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Modelos de catálogo por puesto</h2>
             <p className="mt-4 text-[17px] leading-7 text-black">
@@ -349,19 +342,22 @@ export default function BlogUniformePorPuesto() {
 
             <h3 className="mt-8 text-[22px] font-bold leading-tight text-black">Planta y producción</h3>
             <ul className="mt-4 space-y-2 text-[17px] leading-7 text-black">
-              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Dickies:</strong> pantalón 874 y su versión 874X con stretch mecánico (gabardina de 8 oz y 8.2 oz); camisa de trabajo 2574 (manga corta) y 5574 (manga larga), de gabardina 5.25 oz, con dos bolsillos frontales con solapa y división para lápiz; camisa industrial de algodón LS307 (gabardina 6 oz, 100% algodón); pantalón industrial LP70 (gabardina flexible 7.25 oz, relaxed fit, bolsillo para herramientas ligeras y para celular); pantalón de doble rodilla 85-283; cargo WP592 (gabardina 8 oz, 100% algodón); camisa industrial S535 / L535, de popelina 4.25 oz.</span></li>
+              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Dickies — Pantalones:</strong> pantalón 874 y su versión 874X con stretch mecánico (gabardina de 8 oz y 8.2 oz); pantalón industrial LP70 (gabardina flexible 7.25 oz, relaxed fit, bolsillo para herramientas ligeras y para celular); pantalón de doble rodilla 85-283; cargo WP592 (gabardina 8 oz, 100% algodón).</span></li>
+              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Dickies — Camisas:</strong> camisa de trabajo 2574 (manga corta) y 5574 (manga larga), de gabardina 5.25 oz, con dos bolsillos frontales con solapa y división para lápiz; camisa industrial de algodón LS307 (gabardina 6 oz, 100% algodón); camisa industrial S535 / L535, de popelina 4.25 oz.</span></li>
               <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>BigBang:</strong> camisola industrial Ultrón, de gabardina 100% algodón con cintas reflectivas.</span></li>
             </ul>
 
             <h3 className="mt-8 text-[22px] font-bold leading-tight text-black">Mantenimiento</h3>
             <ul className="mt-4 space-y-2 text-[17px] leading-7 text-black">
-              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Dickies:</strong> overol de lujo 4779, overol básico 486M, overol de lujo 487M de 100% algodón y overol de manga corta 339M; pantalón táctico LP78 para hombre y FP78 para mujer (ripstop, cintura expandible, bolsillos cargo amplios); pantalón cargo industrial de gabardina flexible 7.25 oz.</span></li>
+              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Dickies — Overoles:</strong> overol de lujo 4779, overol básico 486M, overol de lujo 487M de 100% algodón y overol de manga corta 339M.</span></li>
+              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Dickies — Pantalones:</strong> pantalón táctico LP78 para hombre y FP78 para mujer (ripstop, cintura expandible, bolsillos cargo amplios); pantalón cargo industrial de gabardina flexible 7.25 oz.</span></li>
               <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>BigBang:</strong> variante Ultrón FR, cuya ficha indica gabardina con tratamiento retardante al fuego certificado PROBAN. Es un modelo de catálogo, no una oferta de Firma.</span></li>
             </ul>
 
             <h3 className="mt-8 text-[22px] font-bold leading-tight text-black">Almacén y logística</h3>
             <ul className="mt-4 space-y-2 text-[17px] leading-7 text-black">
-              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>BigBang:</strong> Ultrón como base para almacenistas y personal de andén (así lo plantea su guía de logística); polo Katt Solid con dispersión de humedad y acabado antiolor, para choferes y repartidores; camisa técnica Mako de microfibra 100% poliéster con ventilación en espalda, antibacterial y UV 50, para choferes al sol; chaleco ARTIC para los cambios bruscos de clima.</span></li>
+              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>BigBang — Base:</strong> Ultrón como base para almacenistas y personal de andén (así lo plantea su guía de logística).</span></li>
+              <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>BigBang — Choferes y clima:</strong> polo Katt Solid con dispersión de humedad y acabado antiolor, para choferes y repartidores; camisa técnica Mako de microfibra 100% poliéster con ventilación en espalda, antibacterial y UV 50, para choferes al sol; chaleco ARTIC para los cambios bruscos de clima.</span></li>
               <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Dickies:</strong> pantalón industrial LP70.</span></li>
               <li className="flex gap-2"><span aria-hidden="true">•</span><span><strong>Soul &amp; Blues:</strong> chamarra Shell Rib, chamarra de microfibra 100% poliéster, polar fleece y la camisa outdoor Cabo de 90% poliéster / 10% spandex.</span></li>
             </ul>
@@ -381,9 +377,6 @@ export default function BlogUniformePorPuesto() {
 
           <section id="lo-que-no-prometen" className="scroll-mt-28">
             <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Lo que los catálogos no prometen</h2>
-            <p className="mt-4 text-[17px] leading-7 text-black">
-              Tres cosas que ningún catálogo te va a prometer, y conviene saberlas antes de pedir.
-            </p>
             <p className="mt-4 text-[17px] leading-7 text-black">
               <strong>Reposición.</strong> Ninguna marca declara que un modelo sea de línea permanente. El pantalón Dickies 874 conserva su número de estilo en los catálogos de 2017 a 2024, pero el propio catálogo advierte que la disponibilidad puede cambiar sin previo aviso. Continuidad probada, permanencia no garantizada.
             </p>
@@ -407,10 +400,6 @@ export default function BlogUniformePorPuesto() {
 
           <section id="cotizar" className="scroll-mt-28">
             <h2 className="mt-12 text-[28px] font-bold leading-tight text-black">Cómo pedir tu cotización</h2>
-            <p className="mt-4 text-[17px] leading-7 text-black">
-              Con esta guía ya sabes qué pedir; para cotizarlo hacen falta tres cosas: el logo en archivo digital, cuántas piezas
-              necesitas por talla, y para qué puesto es cada dotación. Con el puesto claro, la prenda y la tela salen solas.
-            </p>
             <ul className="mt-4 space-y-2 text-[17px] leading-7 text-black">
               <li className="flex gap-2"><span aria-hidden="true">•</span><span>Manda el archivo original en formato vectorial (AI, EPS, SVG o PDF) si lo tienes. Si no, una imagen en alta resolución sirve para empezar.</span></li>
               <li className="flex gap-2"><span aria-hidden="true">•</span><span>Indica las cantidades por talla y, si ya las tienes, separa dama y caballero.</span></li>
