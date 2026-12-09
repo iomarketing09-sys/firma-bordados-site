@@ -273,12 +273,18 @@ export default function Home() {
         </section>
         <section id="guias" className="bg-[#f2f7ff] py-14 lg:py-20">
           <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-            <div data-reveal className="max-w-2xl"><p className="text-[0.68rem] font-bold uppercase tracking-[0.17em] text-[#df2b2c]">Guías</p><h2 className="mt-5 font-display text-4xl font-bold leading-tight tracking-[-0.04em] text-[#123d80] sm:text-5xl">Guías para decidir bien.</h2><p className="mt-5 text-base leading-7 text-[#5d6c82]">Antes de pedir una cotización, vale la pena saber qué técnica conviene para tu equipo.</p></div>
+            <div data-reveal className="max-w-2xl"><p className="text-[0.68rem] font-bold uppercase tracking-[0.17em] text-[#df2b2c]">Guías</p><h2 className="mt-5 font-display text-4xl font-bold leading-tight tracking-[-0.04em] text-[#123d80] sm:text-5xl">Guías para decidir bien.</h2><p className="mt-5 text-base leading-7 text-[#5d6c82]">Antes de pedir una cotización, vale la pena saber qué técnica conviene para tu equipo y qué uniforme lleva cada puesto.</p></div>
             <article data-reveal data-reveal-delay="1" className="mt-10 max-w-2xl rounded-2xl border-t-[6px] border-t-[#df2b2c] bg-white p-6 shadow-[0_12px_24px_rgba(18,61,128,0.09)] sm:p-8">
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#df2b2c]">Guía · 5 min de lectura</p>
               <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-[#123d80]">Bordado vs serigrafía: cuál conviene para tu equipo</h3>
               <p className="mt-3 text-sm leading-6 text-[#65728a]">Si el logo se borra a las tres lavadas, la técnica estaba mal elegida. En 5 minutos sabes si tu equipo necesita bordado o serigrafía — y qué mandar para cotizar.</p>
               <a href="/blog/bordado-vs-serigrafia/" className="motion-cta mt-6 inline-flex items-center gap-2 border-b-2 border-[#df2b2c] pb-2 text-xs font-bold uppercase tracking-[0.13em] text-[#123d80] transition-colors hover:text-[#df2b2c]">Leer guía <ArrowUpRight size={16} /></a>
+            </article>
+            <article data-reveal data-reveal-delay="2" className="mt-6 max-w-2xl rounded-2xl border-t-[6px] border-t-[#df2b2c] bg-white p-6 shadow-[0_12px_24px_rgba(18,61,128,0.09)] sm:p-8">
+              <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[#df2b2c]">Guía · 6 min de lectura</p>
+              <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-[#123d80]">Qué uniforme lleva cada puesto de una maquiladora</h3>
+              <p className="mt-3 text-sm leading-6 text-[#65728a]">La camisa de recepción no aguanta un turno en planta. Qué prenda y qué tela lleva cada puesto, con los modelos que publican los catálogos de las marcas.</p>
+              <a href="/blog/uniforme-por-puesto/" className="motion-cta mt-6 inline-flex items-center gap-2 border-b-2 border-[#df2b2c] pb-2 text-xs font-bold uppercase tracking-[0.13em] text-[#123d80] transition-colors hover:text-[#df2b2c]">Leer guía <ArrowUpRight size={16} /></a>
             </article>
           </div>
         </section>
